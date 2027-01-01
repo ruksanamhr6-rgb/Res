@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
         try {
             Method m = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
             m.setAccessible(true);
-            Process p = (Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
+            java.lang.Process p = (java.lang.Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
             StringBuilder out = new StringBuilder();
             BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
             for (String line; (line = r.readLine()) != null; ) out.append(line).append('\n');
